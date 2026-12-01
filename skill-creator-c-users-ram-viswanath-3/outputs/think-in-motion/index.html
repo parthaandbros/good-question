@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="A quiet daily practice for clearer, more human-centered thinking.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Good Question — a thinking practice</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Good Question home"><span class="mark" aria-hidden="true">g<span>?</span></span><span>good question<span class="wordmark-dot">.</span></span></a>
+      <div class="top-meta"><span class="streak"><span aria-hidden="true">✳</span> <b id="streak-count">1</b> day streak</span><button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound" type="button">♪</button></div>
+    </header>
+    <main id="app-main">
+      <section id="home-screen" class="screen active" aria-labelledby="home-title">
+        <div class="home-intro">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> YOUR DAILY THINKING PRACTICE</p>
+          <h1 id="home-title">Make room<br>for <em>a better question.</em></h1>
+          <p class="intro-copy">A small pause to notice a problem, see it from another angle, and find your own way forward.</p>
+          <div class="home-actions"><button class="button button-primary" id="start-button" type="button">Begin today’s practice <span aria-hidden="true">↗</span></button><span class="time-note">5–10 minutes · at your pace</span></div>
+          <div class="margin-note" aria-hidden="true"><span>01</span><span class="note-line"></span><span>STAY CURIOUS</span></div>
+        </div>
+        <div class="home-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div><div class="art-sun"></div><div class="art-center"><span>notice</span><span class="center-arrow">↘</span><span>reframe</span></div><div class="art-caption"><span class="caption-dot"></span> A practice in seeing<br>what else might be true.</div><span class="art-index">FIELD NOTE 001 / EVERYDAY INQUIRY</span></div>
+        <section class="today-strip" aria-label="Today at a glance"><div><span class="strip-label">YOUR PATH</span><strong><span id="completed-count">0</span> / 8 reflections</strong></div><div class="strip-divider"></div><div><span class="strip-label">TODAY’S MIX</span><strong>Real cases + what-ifs</strong></div><button class="text-link" type="button" data-screen="progress">See your practice <span aria-hidden="true">→</span></button></section>
+      </section>
+      <section id="practice-screen" class="screen" aria-labelledby="practice-title" hidden>
+        <div class="practice-heading"><button class="back-link" id="back-home" type="button"><span aria-hidden="true">←</span> Home</button><div class="level-indicator"><span>YOUR PRACTICE</span><strong id="question-index">01 <i>/ 08</i></strong></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Practice set progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><span id="progress-fill"></span></div>
+        <div class="practice-layout">
+          <article class="question-column"><div class="case-meta"><span class="case-type" id="case-type">REAL CASE</span><span class="case-source" id="case-source"></span></div><h2 id="practice-title"></h2><p class="scenario-copy" id="scenario-copy"></p><div id="source-note" class="source-note"></div><div class="prompt-block"><span class="prompt-label">YOUR CHALLENGE</span><p id="challenge-copy"></p></div><div class="gentle-nudge"><span class="nudge-icon" aria-hidden="true">↗</span><span>There isn’t one right answer. Start with what you notice.</span></div></article>
+          <aside class="reflection-column">
+            <div class="coach-card" id="coach-card"><div class="coach-topline"><span class="coach-avatar" aria-hidden="true">g<span>?</span></span><span class="coach-name">YOUR THINKING GUIDE</span><span class="coach-pulse" aria-hidden="true"></span></div><p id="coach-copy">Take a breath. What stands out to you first?</p><div class="coach-question" id="coach-question">Who is feeling this problem most sharply, and what makes you think so?</div></div>
+            <form id="answer-form" class="answer-form"><label class="input-label" for="answer-input">YOUR THOUGHTS <span id="round-label">FIRST REFLECTION</span></label><textarea id="answer-input" rows="5" maxlength="3000" placeholder="Think out loud, or write a few lines…" required></textarea><div class="input-tools"><span class="input-hint" id="input-hint">A few honest sentences are enough.</span><span id="char-count">0 / 3000</span></div><div class="answer-actions"><button class="voice-button" id="voice-button" type="button" aria-label="Dictate an answer"><span aria-hidden="true">◉</span><span id="voice-label">Speak</span></button><button class="button button-primary submit-button" type="submit">Share reflection <span aria-hidden="true">↗</span></button></div><p class="voice-status" id="voice-status" aria-live="polite"></p></form>
+            <section class="signal-panel" id="signal-panel" aria-live="polite" hidden><div class="signal-head"><div><span class="prompt-label">YOUR REASONING SIGNAL</span><strong class="signal-score" id="signal-score">0<span>%</span></strong></div><div class="signal-wheel" id="signal-wheel" aria-hidden="true"><span></span></div></div><p class="signal-caption" id="signal-caption"></p><div class="signal-chips" id="signal-chips"></div><p class="signal-footnote">A reflection aid, not a grade. This demo checks for ideas you name explicitly; it cannot judge your full thinking.</p><button class="button button-primary next-button" id="next-button" type="button">Keep exploring <span aria-hidden="true">→</span></button></section>
+          </aside>
+        </div>
+        <div class="practice-bottom"><span>GOOD THINKING TAKES THE TIME IT TAKES.</span><button class="text-link" id="skip-button" type="button">Come back to this later <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <section id="progress-screen" class="screen" aria-labelledby="progress-title" hidden><div class="page-heading"><p class="eyebrow"><span class="eyebrow-rule"></span> YOUR FIELD NOTES</p><h1 id="progress-title">Thinking takes<br><em>practice.</em></h1><p class="intro-copy">This is a record of showing up, staying curious, and being willing to look again.</p></div><div class="progress-summary"><div class="summary-item"><strong id="summary-reflections">0</strong><span>reflections made</span></div><div class="summary-item"><strong id="summary-cases">0</strong><span>cases explored</span></div><div class="summary-item"><strong id="summary-streak">1</strong><span>day practice streak</span></div></div><h2 class="section-title">YOUR TRAIL <span>ONE STEP AT A TIME</span></h2><div class="trail-list" id="trail-list"></div><button class="button button-primary progress-cta" type="button" data-screen="practice">Return to practice <span aria-hidden="true">→</span></button></section>
+      <section id="about-screen" class="screen" aria-labelledby="about-title"><div class="page-heading"><p class="eyebrow"><span class="eyebrow-rule"></span> A NOTE ON THE PRACTICE</p><h1 id="about-title">Curiosity is<br><em>a skill.</em></h1></div><div class="about-grid"><div class="about-copy"><p>Good Question is a pocket-sized practice in creative and design thinking. Each prompt is an invitation to pause before solving, notice who is affected, and make your assumptions visible.</p><p>The guide responds with a question, not a solution. You can write or dictate, revisit a thought, and move on whenever you’re ready.</p><p>Half the opening set draws on documented projects. The rest are imagined situations designed to help you practice in everyday life.</p></div><aside class="about-note"><span class="note-mark">“</span><p>The point isn’t to get it right. It’s to get more curious about what right could mean.</p><span class="note-credit">THE GOOD QUESTION PRACTICE</span></aside></div><div class="privacy-note"><span aria-hidden="true">⌂</span><p><strong>Your notes stay on this device.</strong> This prototype stores reflections in your browser. It has no account, sends no answers to a server, and doesn’t provide an AI assessment.</p></div></section>
+    </main>
+    <nav class="tabbar" aria-label="Main navigation"><button class="tab active" type="button" data-screen="home"><span aria-hidden="true">⌂</span><span>Today</span></button><button class="tab" type="button" data-screen="practice"><span aria-hidden="true">✳</span><span>Practice</span></button><button class="tab" type="button" data-screen="progress"><span aria-hidden="true">⌁</span><span>Your trail</span></button><button class="tab" type="button" data-screen="about"><span aria-hidden="true">○</span><span>About</span></button></nav>
+    <footer class="site-footer"><span>GOOD QUESTION<span class="wordmark-dot">.</span></span><span>MADE FOR A MORE CURIOUS DAY</span></footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
